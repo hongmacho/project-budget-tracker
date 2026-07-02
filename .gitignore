@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# database
+*.db
+*.sqlite
+sqlite.db
+
+# environment
+.env.local
+
+# omc
+.omc/
+
+# drizzle migrations
+/drizzle/
