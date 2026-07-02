@@ -18,10 +18,6 @@ export default function AnalyticsPage() {
   const [allExpenses, setAllExpenses] = useState<Expense[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [dateRange, setDateRange] = useState({
-    start: new Date(new Date().getFullYear(), new Date().getMonth() - 5, 1).toISOString().split('T')[0],
-    end: new Date().toISOString().split('T')[0]
-  })
 
   useEffect(() => {
     fetchData()

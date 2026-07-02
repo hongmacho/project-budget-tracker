@@ -9,7 +9,6 @@ import { type Category } from '@/types'
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [showForm, setShowForm] = useState(false)
   const [formData, setFormData] = useState({ name: '', color: '#3B82F6' })
   const [submitting, setSubmitting] = useState(false)
@@ -25,9 +24,8 @@ export default function CategoriesPage() {
 
       const data = await response.json()
       setCategories(data.data || [])
-      setError(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : '오류가 발생했습니다')
+      console.error('카테고리 조회 오류:', err)
     } finally {
       setLoading(false)
     }

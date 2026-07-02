@@ -15,7 +15,6 @@ export function seedDatabase() {
     const existing = db.select().from(categories).all()
     if (existing.length === 0) {
       db.insert(categories).values(defaultCategories).run()
-      console.log('✓ 기본 카테고리 생성됨')
     }
   } catch (error) {
     console.error('Seed 실패:', error)

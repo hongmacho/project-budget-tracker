@@ -1,6 +1,6 @@
 import { db } from './index'
 import { projects, expenses, categories, type NewProject, type NewExpense, type NewCategory } from './schema'
-import { eq, and, sql } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 
 // Project Repository
 export const projectRepository = {
